@@ -86,10 +86,24 @@ def svg(shape, title=""):
 
 
 def solid(shape, thickness=3):
+    """Extrude to a watertight mesh. The quick triangulation can skip points on nearly straight runs
+    and leave cracks; the slower one uses every point."""
+    import numpy as np
     import trimesh
-    for tolerance in (0, .02, .03, .05):               # nearly straight runs of points can leave cracks
-        s = shape.simplify(tolerance) if tolerance else shape
-        mesh = trimesh.util.concatenate([trimesh.creation.extrude_polygon(p, thickness) for p in getattr(s, "geoms", [s])])
+    from shapely import constrained_delaunay_triangles, get_coordinates
+
+    def exact(p):
+        corners = get_coordinates(constrained_delaunay_triangles(p).geoms).reshape(-1, 4, 2)[:, :3]
+        points, faces = np.unique(corners.reshape(-1, 2), axis=0, return_inverse=True)
+        faces = faces.reshape(-1, 3)
+        u, v = points[faces[:, 1]] - points[faces[:, 0]], points[faces[:, 2]] - points[faces[:, 0]]
+        clockwise = u[:, 0]*v[:, 1] - u[:, 1]*v[:, 0] < 0
+        faces[clockwise] = faces[clockwise][:, ::-1]
+        return trimesh.creation.extrude_triangulation(points, faces, thickness)
+
+    parts = getattr(shape, "geoms", [shape])
+    for make in (lambda p: trimesh.creation.extrude_polygon(p, thickness), exact):
+        mesh = trimesh.util.concatenate([make(p) for p in parts])
         if mesh.is_watertight:
             return mesh
     raise ValueError("could not make a watertight solid")

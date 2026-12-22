@@ -1,4 +1,4 @@
-"""Generate patterns/ and catalog.json from designs.py, measuring each pattern as it goes."""
+"""Generate patterns/ and catalog.json from designs/, measuring each pattern as it goes."""
 import json
 import math
 from concurrent.futures import ProcessPoolExecutor
@@ -24,17 +24,22 @@ def largest_ball(shape):
     """Diameter of the largest round thing that drops through any opening."""
     from shapely import maximum_inscribed_circle
     from shapely.geometry import Polygon
-    return round(2*max(maximum_inscribed_circle(Polygon(h)).length for h in shape.interiors), 1)
+    return round(2*max(maximum_inscribed_circle(Polygon(h)).length for p in getattr(shape, "geoms", [shape]) for h in p.interiors), 1)
 
 
-def build(design):
+def recipe(design):
     r = {k: design[k] for k in ("id", "name", "tradition", "kind", "about", "drawn", "adapted", "tags")}
     r["sources"] = [{"title": t, "url": u} for t, u in design["sources"]]
     r["period"] = [round(v, 6) for v in design["period"]]
     r["tile_mm"], r["bar_mm"] = design["tile"], design["bar"]
-    r["whole_rows"] = design["strokes"] is not None and "Rails are part" in design["drawn"]
+    r["whole_rows"] = design["rails"]
     key = "holes" if design["holes"] else "strokes"
     r[key] = [[[round(x, 5), round(y, 5)] for x, y in s] for s in design[key]]
+    return r
+
+
+def build(design):
+    r = recipe(design)
     shape = ow.panel(r, W, H, frame=FRAME)
     r["measured"] = {
         "panel_mm": [W, H], "pieces": ow.pieces(shape), "openings": sum(len(p.interiors) for p in getattr(shape, "geoms", [shape])),
@@ -52,6 +57,8 @@ def build(design):
 if __name__ == "__main__":
     with ProcessPoolExecutor(8) as ex:
         done = list(ex.map(build, DESIGNS))
+    if len({r["id"] for r, _ in done}) != len(done):
+        raise SystemExit("two patterns share an id")
     for r, tight in done:
         m = r["measured"]
         print(f'{r["id"]:30} pieces {m["pieces"]}  open {m["open_percent"]}%  link {m["thinnest_link_mm"]}  ball {m["largest_ball_mm"]}  openings {m["openings"]}  watertight {tight}')

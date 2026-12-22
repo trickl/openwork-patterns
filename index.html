@@ -10,7 +10,7 @@
 <body>
 <header>
   <h1>Openwork patterns</h1>
-  <p>Railings, tracery, screens and knots from different traditions, redrawn so they hold together as one piece when printed or cut. Pick one, then give its name to your agent or download it.</p>
+  <p>Railings, grilles, tracery, lattices and knots from many traditions, redrawn so they hold together as one piece when printed or cut. Pick one, then give its name to your agent or download it.</p>
 </header>
 <main>
   <div class="tools">
@@ -19,8 +19,12 @@
     <label>Sort <select id="sort">
       <option value="">By tradition</option>
       <option value="open">Most open first</option>
+      <option value="closed">Least open first</option>
       <option value="ball">Smallest gaps first</option>
+      <option value="wide">Largest gaps first</option>
+      <option value="name">By name</option>
     </select></label>
+    <label>Style <select id="style"><option value="">Any style</option></select></label>
   </div>
   <p id="count" role="status"></p>
   <ul id="grid"></ul>

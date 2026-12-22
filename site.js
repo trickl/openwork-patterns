@@ -9,22 +9,26 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 function drawGrid() {
   const words = $('search').value.toLowerCase().split(/\s+/).filter(Boolean);
   const text = p => [p.id, p.name, p.tradition, p.about, ...p.tags].join(' ').toLowerCase();
-  let shown = patterns.filter(p => (!tradition || p.tradition === tradition) && words.every(w => text(p).includes(w)));
-  if ($('sort').value === 'open') shown.sort((a, b) => b.measured.open_percent - a.measured.open_percent);
-  if ($('sort').value === 'ball') shown.sort((a, b) => a.measured.largest_ball_mm - b.measured.largest_ball_mm);
-  $('count').textContent = shown.length ? `${shown.length} pattern${shown.length === 1 ? '' : 's'}` : 'No patterns match. Try a broader word, or choose All.';
+  let shown = patterns.filter(p => (!tradition || p.tradition === tradition) && (!$('style').value || p.tags.includes($('style').value)) && words.every(w => text(p).includes(w)));
+  const by = k => (a, b) => a.measured[k] - b.measured[k], down = k => (a, b) => by(k)(b, a);
+  const order = {
+    open: down('open_percent'), closed: by('open_percent'), ball: by('largest_ball_mm'), wide: down('largest_ball_mm'),
+    name: (a, b) => a.name.localeCompare(b.name),
+  }[$('sort').value];
+  if (order) shown.sort(order);
+  $('count').textContent = shown.length ? `${shown.length} pattern${shown.length === 1 ? '' : 's'}` : 'No patterns match. Try a broader word, another style, or choose All.';
   $('grid').replaceChildren(...shown.map(p => {
     const thumb = el('span', { className: 'thumb' });
     thumb.style.setProperty('--src', `url("patterns/${p.id}/sample.svg")`);
     const card = el('button', { className: 'card', type: 'button', onclick: () => { location.hash = p.id; } },
-      thumb, el('strong', { textContent: p.name }), el('small', { textContent: `${p.tradition}, ${p.measured.open_percent}% open` }));
+      thumb, el('strong', { textContent: p.name }), el('small', { textContent: `${p.tradition}, ${p.measured.open_percent}% open, gaps to ${Math.round(p.measured.largest_ball_mm)} mm` }));
     return el('li', {}, card);
   }));
 }
 
 function drawTraditions() {
   $('traditions').replaceChildren(...['', ...traditions].map(t => {
-    const b = el('button', { type: 'button', textContent: t || 'All', onclick: () => { tradition = t; drawTraditions(); drawGrid(); } });
+    const b = el('button', { type: 'button', textContent: `${t || 'All'} ${patterns.filter(p => !t || p.tradition === t).length}`, onclick: () => { tradition = t; drawTraditions(); drawGrid(); } });
     b.setAttribute('aria-pressed', t === tradition);
     return b;
   }));
@@ -93,7 +97,10 @@ function open(id) {
 }
 
 $('search').oninput = drawGrid;
-$('sort').onchange = drawGrid;
+$('sort').onchange = $('style').onchange = drawGrid;
+const uses = {};
+for (const t of patterns.flatMap(p => p.tags)) uses[t] = (uses[t] || 0) + 1;
+$('style').append(...Object.keys(uses).filter(t => uses[t] >= 4).sort().map(t => el('option', { value: t, textContent: `${t[0].toUpperCase()}${t.slice(1)} (${uses[t]})` })));
 $('controls').oninput = drawPreview;
 $('controls').onsubmit = e => e.preventDefault();
 $('close').onclick = () => $('detail').close();
