@@ -5,6 +5,8 @@ Historical patterns you can print, cut or carve, each drawn to hold together as 
 **[Browse them](https://trickl.github.io/openwork-patterns/)**, choose one, and give its name to your agent, which can
 rebuild it at any size from the pattern's recipe. Every pattern also has a sample STL and SVG.
 
+> This is a new resource, and many of these patterns haven't been printed and tested yet. Please be inspired, and try a small piece first.
+
 <table>
 <tr><td align="center"><a href="https://trickl.github.io/openwork-patterns/#roman-wheels"><img src="patterns/roman-wheels/sample.svg" width="120" alt="Wheel screen"></a><br><sub>Wheel screen</sub></td><td align="center"><a href="https://trickl.github.io/openwork-patterns/#roman-guilloche"><img src="patterns/roman-guilloche/sample.svg" width="120" alt="Guilloche"></a><br><sub>Guilloche</sub></td><td align="center"><a href="https://trickl.github.io/openwork-patterns/#gothic-rose"><img src="patterns/gothic-rose/sample.svg" width="120" alt="Little rose windows"></a><br><sub>Little rose windows</sub></td><td align="center"><a href="https://trickl.github.io/openwork-patterns/#gothic-whirling-daggers"><img src="patterns/gothic-whirling-daggers/sample.svg" width="120" alt="Whirling mouchettes"></a><br><sub>Whirling mouchettes</sub></td><td align="center"><a href="https://trickl.github.io/openwork-patterns/#greek-palmette"><img src="patterns/greek-palmette/sample.svg" width="120" alt="Palmette"></a><br><sub>Palmette</sub></td><td align="center"><a href="https://trickl.github.io/openwork-patterns/#greek-spiral-net"><img src="patterns/greek-spiral-net/sample.svg" width="120" alt="Spiral net"></a><br><sub>Spiral net</sub></td></tr>
 <tr><td align="center"><a href="https://trickl.github.io/openwork-patterns/#celtic-ribbon-knot"><img src="patterns/celtic-ribbon-knot/sample.svg" width="120" alt="Ribbon knot"></a><br><sub>Ribbon knot</sub></td><td align="center"><a href="https://trickl.github.io/openwork-patterns/#celtic-triskele"><img src="patterns/celtic-triskele/sample.svg" width="120" alt="Triskele roundels"></a><br><sub>Triskele roundels</sub></td><td align="center"><a href="https://trickl.github.io/openwork-patterns/#islamic-ten-point-star"><img src="patterns/islamic-ten-point-star/sample.svg" width="120" alt="Ten-point star"></a><br><sub>Ten-point star</sub></td><td align="center"><a href="https://trickl.github.io/openwork-patterns/#islamic-nasrid-bird"><img src="patterns/islamic-nasrid-bird/sample.svg" width="120" alt="Nasrid bird"></a><br><sub>Nasrid bird</sub></td><td align="center"><a href="https://trickl.github.io/openwork-patterns/#japanese-asanoha"><img src="patterns/japanese-asanoha/sample.svg" width="120" alt="Asanoha (hemp leaf)"></a><br><sub>Asanoha (hemp leaf)</sub></td><td align="center"><a href="https://trickl.github.io/openwork-patterns/#japanese-seigaiha"><img src="patterns/japanese-seigaiha/sample.svg" width="120" alt="Seigaiha (sea waves)"></a><br><sub>Seigaiha (sea waves)</sub></td></tr>
@@ -43,8 +45,8 @@ Add an entry to its tradition's file in `designs/`, then run `python build.py` a
 ## Good to know
 
 These are fresh drawings of traditional motifs, not surveys of particular objects, and the sources are background
-reading. All are checked by software for being one connected, watertight piece at several sizes. They have not all
-been printed, and none has been strength-tested.
+reading. All are checked by software for being one connected, watertight piece at several sizes. Many have not
+been printed yet, and none has been strength-tested.
 
 Old pattern books, free to read, are a good place to look for more:
 [Bourgoin on Arab interlacing](https://archive.org/details/gri_33125012261786),
