@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Openwork patterns</title>
+<meta name="description" content="Historical openwork patterns you can print, cut or carve, each in one connected piece.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+  <h1>Openwork patterns</h1>
+  <p>Railings, tracery, screens and knots from different traditions, redrawn so they hold together as one piece when printed or cut. Pick one, then give its name to your agent or download it.</p>
+</header>
+<main>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search patterns" aria-label="Search patterns">
+    <div id="traditions" role="group" aria-label="Tradition"></div>
+    <label>Sort <select id="sort">
+      <option value="">By tradition</option>
+      <option value="open">Most open first</option>
+      <option value="ball">Smallest gaps first</option>
+    </select></label>
+  </div>
+  <p id="count" role="status"></p>
+  <ul id="grid"></ul>
+</main>
+<dialog id="detail" aria-labelledby="d-name">
+  <div class="view"><svg id="preview" role="img" aria-label="Preview at the chosen size"></svg></div>
+  <div class="info">
+    <button id="close" aria-label="Close">Close</button>
+    <p id="d-tradition"></p>
+    <h2 id="d-name"></h2>
+    <code id="d-id"></code>
+    <p id="d-about"></p>
+    <p id="d-adapted"></p>
+    <form id="controls">
+      <label>Width <span><input name="width" type="number" min="20" max="600" step="any"> mm</span></label>
+      <label>Height <span><input name="height" type="number" min="20" max="600" step="any"> mm</span></label>
+      <label>Tile <span><input name="tile" type="number" min="8" max="200" step="any"> mm</span></label>
+      <label>Bar <span><input name="bar" type="number" min="0.8" max="12" step="any"> mm</span></label>
+      <label>Frame <span><input name="frame" type="number" min="1" max="40" step="any"> mm</span></label>
+      <label>Thickness <span><input name="thickness" type="number" min="0.4" max="50" step="any"> mm</span></label>
+    </form>
+    <div class="actions">
+      <button id="copy" class="main">Copy request for an agent</button>
+      <a id="stl" download>Sample STL</a>
+      <a id="svg" download>Sample SVG</a>
+      <a id="recipe">Recipe</a>
+    </div>
+    <p id="copied" role="status"></p>
+    <p class="note">Samples are 100 × 100 mm, 3 mm thick. The request asks for the sizes you set above.</p>
+    <dl id="facts"></dl>
+    <h3>How it is drawn</h3>
+    <p id="d-drawn"></p>
+    <h3 id="s-head">Sources and further reading</h3>
+    <ul id="d-sources"></ul>
+  </div>
+</dialog>
+<footer>
+  <p>Patterns are free to use for anything (CC0). They are fresh drawings of traditional motifs, not surveys of particular objects. <a href="https://github.com/trickl/openwork-patterns">Code and how to add a pattern</a></p>
+</footer>
+<script src="site.js" type="module"></script>
+</body>
+</html>
